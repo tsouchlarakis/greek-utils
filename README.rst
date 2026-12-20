@@ -137,7 +137,9 @@ Usage
             </tr>
         </tbody>
 
-        ...plus another HTML table with sample usages and their English translations
+        ...plus, with ``--num-examples N``, up to N sample usages from cooljugator. They are
+        TV-subtitle lines whose English is often loose, so none are added by default. A verb
+        with no imperative in use gets no imperative table.
 
 When pasted into Anki, it'll look like this:
 

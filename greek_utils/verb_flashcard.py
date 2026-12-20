@@ -18,35 +18,88 @@ class Attribute():
     pass
 
 
+IMPERATIVE_KEYS = (
+    'imperative_imperfect_mood_2sg', 'imperative_imperfect_mood_2pl',
+    'imperative_perfect_mood_2sg', 'imperative_perfect_mood_2pl',
+)
+
+
+def has_imperative(conj: dict) -> bool:
+    """True when the verb has at least one imperative form in use. A verb without one
+    (προκύπτω, an impersonal) gets no imperative table: a table of dashes teaches nothing."""
+    return any(str(conj.get(k) or '').strip() not in ('', '—', '-') for k in IMPERATIVE_KEYS)
+
+
 def conjugation_to_html(conj: dict, logger: logging.Logger) -> str:
     """
     Convert the conjugation dictionary output of `get_conjugation()`
     to HTML that will populate the Anki flashcard and will be automatically
-    parsed by Anki in tabular format.
+    parsed by Anki in tabular format. The imperative table is left out when the verb
+    has no imperative in use.
     """
     logger.debug('Formatting conjugation dictionary to HTML')
 
-    vars = Attribute()
+    attrs = Attribute()
     for k, v in conj.items():
-        setattr(vars, k, v)
+        setattr(attrs, k, v)
 
-    conj = vars
-    del vars
+    conj = attrs
+    del attrs
 
     with open(join(dirname(__file__), 'templates', 'verb_flashcard_template.html'), 'r') as f:
         html_template = f.read()
         html_template = html_template.format(**locals())
 
+    if not has_imperative(vars(conj)):
+        html_template = html_template[:html_template.index('</table>') + len('</table>')]
+
     logger.debug('Created conjugation HTML')
     return html_template
+
+
+# Cooljugator's example usages are TV-subtitle lines, and even the clean ones are often
+# mistranslated (συνάδελφος as "fellow resident", ησύχασε as "sit up"). Cards get none by
+# default; the knowledge base's flashcard importer writes three per card and checks each
+# translation. Pass --num-examples to include the filtered corpus lines anyway.
+DEFAULT_NUM_EXAMPLES = 0
+EXAMPLE_MAX_CHARS = 120
+_LATIN_RE = re.compile(r'[A-Za-z]')
+_OCR_I_RE = re.compile(r"\bl(f|t|s|'m|'ll|'d|n)?\b")
+_GREEK_RE = re.compile(r'[\u0370-\u03ff\u1f00-\u1fff]')
+
+
+def usable_example(greek: str, english: str) -> bool:
+    """Cooljugator's example usages are TV-subtitle lines. Many are not card material:
+    fragments with "...", run-on lines of several sentences, OCR'd Latin letters inside
+    the Greek ("gIasses") and long speeches whose English is a loose subtitle rather than
+    a translation. Keep only short single sentences. Their English is still a subtitle
+    and unverified: the knowledge base's importer passes --num-examples 0 and writes and
+    checks its own (knowledge-base, Greek flashcard examples)."""
+    g, e = greek.strip(), english.strip()
+    if not g or not e or not _GREEK_RE.search(g) or _LATIN_RE.search(g):
+        return False
+    if re.search(r'[Α-Ω]{2,}', g) and not re.search(r'[α-ω]', g):
+        return False
+    if re.search(r'\b[Α-ΩΆ-Ώ]{2,}\b', g) and g.upper() != g:
+        return False
+    if '...' in g + e or '…' in g + e or len(g) > EXAMPLE_MAX_CHARS or len(e) > EXAMPLE_MAX_CHARS:
+        return False
+    # a whole sentence, not a line cut mid-clause; no subtitle OCR ("lf you want")
+    if not re.search(r'[.!?;]$', g) or not re.search(r'[.!?]$', e) or _OCR_I_RE.search(e):
+        return False
+    # one sentence: no sentence end before the last character
+    return not re.search(r'[.!?;]\s+\S', g) and not re.search(r'[.!?]\s+\S', e)
 
 
 def format_example_usages(conj: dict, example_usages: dict, num_examples: int, logger: logging.Logger) -> str:
     """
     Extract example usages from the conjugation and format them for
     an Anki flashcard. The input is a dictionary with key:value pairs
-    of Greek:English for each example usage.
+    of Greek:English for each example usage. Only usable_example() pairs are kept.
     """
+    clean_usage = lambda x: x.replace('#', '').strip().strip('-').strip().strip('"').strip()
+    example_usages = {clean_usage(g): clean_usage(e) for g, e in example_usages.items()
+                      if usable_example(clean_usage(g), clean_usage(e))}
     if len(example_usages):
         logger.debug(f'Formatting {len(example_usages)} example usages as HTML')
         template = '{greek}<br><em>{english}</em>'
@@ -56,7 +109,6 @@ def format_example_usages(conj: dict, example_usages: dict, num_examples: int, l
             logger.debug(f'Example usage {i}', arrow='black')
 
             if i == num_examples: break
-            clean_usage = lambda x: x.replace('#', '').strip().strip('-').strip().strip('"').strip()
 
             logger.debug(f'Greek "{greek}"', arrow='black', indent=1)
             greek = clean_usage(greek)
@@ -124,8 +176,9 @@ def scrape_glosbe_translation(word: str) -> list:
               help='Verb to prepare flashcard for.')
 @click.option('--conjugations-json', type=str, default=join(dirname(dirname(__file__)), 'verb_conjugations.json'),
               help='Path to conjugations JSON file.')
-@click.option('--num-examples', type=int, default=None,
-              help='Configurable number to limit the number of examples displayed')
+@click.option('--num-examples', type=int, default=DEFAULT_NUM_EXAMPLES, show_default=True,
+              help='Corpus example usages to include (default none). They are TV-subtitle lines '
+                   'whose English is often a loose or wrong translation.')
 @click.option('--stdout', is_flag=True, default=False,
               help='Print the flashcard to stdout instead of copying it to the clipboard.')
 @click.option('--debug', is_flag=True, default=False,
