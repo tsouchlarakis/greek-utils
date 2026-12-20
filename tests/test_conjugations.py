@@ -201,3 +201,29 @@ def test_corpus_examples_filtered_and_capped():
     assert '<em>' not in none.output
     some = CliRunner().invoke(cli, ['verb-flashcard', '--verb', 'θέλω', '--stdout', '--num-examples', '2'])
     assert 1 <= some.output.count('<em>') <= 2
+
+
+def test_bold_covers_the_whole_word():
+    """Andoni, 2026-12-20: <b>συμπαραστάθηκε</b>ς on a card. A shorter form inside a longer
+    word must never be bolded on its own."""
+    from greek_utils.verb_flashcard import bold_forms, partial_bold
+
+    forms = ['συμπαραστάθηκε', 'συμπαραστάθηκες', 'συμπαραστάθηκα', 'να συμπαραστέκεσαι', 'συμπαραστέκεσαι']
+    for order in (forms, list(reversed(forms))):
+        out = bold_forms('Δεν συμπαραστάθηκες στον συνάδελφό σου.', order)
+        assert out == 'Δεν <b>συμπαραστάθηκες</b> στον συνάδελφό σου.'
+        assert not partial_bold(out)
+    assert bold_forms('Μου συμπαραστάθηκε.', forms) == 'Μου <b>συμπαραστάθηκε</b>.'
+    assert bold_forms('Πρέπει να συμπαραστέκεσαι.', forms) == 'Πρέπει <b>να συμπαραστέκεσαι</b>.'
+    # a form that appears only as part of a longer word is left plain, not half bolded
+    assert bold_forms('Οι συμπαραστάτες ήρθαν.', ['συμπαραστ']) == 'Οι συμπαραστάτες ήρθαν.'
+    assert partial_bold('Δεν <b>συμπαραστάθηκε</b>ς στο.')
+    assert partial_bold('Δεν συμ<b>παραστάθηκες</b> στο.')
+
+
+def test_every_dataset_example_bolds_whole_words(data):
+    from greek_utils.verb_flashcard import bold_forms, partial_bold
+
+    bad = [g for v in data.values() for g in v.get('example_usages') or {}
+           if partial_bold(bold_forms(g, v['conjugation'].values()))]
+    assert bad == []
