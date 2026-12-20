@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `greek_utils.reader` and `greek-utils reader build|compare`: target words from supplied vocabulary states, adaptation prompt and checks (length, new-word ratio, targets, sentence length, numbers, names, quotations), glosses from a kaikki.org extract and Glosbe, and read-aloud transcript alignment (skips, misreads, stress pairs, pauses, reading speed)
 - Tests (`pytest`) and `scripts/check.sh` (tests plus `ruff` on the reader package)
 
+### Fixed
+
+- Example bolding covers the whole word: `bold_forms()` matches a conjugated form only as a whole word, longest first, and `verb-flashcard` drops any usage still partly bolded (`partial_bold()`). Cards made before 2025-02-22 used `str.replace` in set order and could show `<b>συμπαραστάθηκε</b>ς`
+
 ### Changed
 
 - `verb-flashcard` adds no corpus example usages unless `--num-examples` asks for them: cooljugator's examples are TV-subtitle lines, often mistranslated (συνάδελφος as "fellow resident"). With `--num-examples`, only short, whole, single sentences without OCR noise are used

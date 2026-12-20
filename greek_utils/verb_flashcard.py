@@ -68,6 +68,28 @@ _OCR_I_RE = re.compile(r"\bl(f|t|s|'m|'ll|'d|n)?\b")
 _GREEK_RE = re.compile(r'[\u0370-\u03ff\u1f00-\u1fff]')
 
 
+def bold_forms(text: str, forms) -> str:
+    """Bolds the first whole-word occurrence of each conjugated form in `text`, longest form
+    first. A form only matches a whole word: συμπαραστάθηκε never matches inside
+    συμπαραστάθηκες, so the bold never stops short of the word's ending (cards made before
+    3be39ac, 2025-02-22, used str.replace in set order and got <b>συμπαραστάθηκε</b>ς)."""
+    for form in sorted({f.strip() for f in forms if f and f.strip() not in ('—', '-')}, key=lambda x: (-len(x), x)):
+        m = re.search(rf'(?<!\w){re.escape(form)}(?!\w)', text)
+        if m and not _inside_bold(text, m.start()):
+            text = text[:m.start()] + f'<b>{form}</b>' + text[m.end():]
+    return text
+
+
+def _inside_bold(text: str, pos: int) -> bool:
+    return text.rfind('<b>', 0, pos) > text.rfind('</b>', 0, pos)
+
+
+def partial_bold(html: str) -> bool:
+    """True when a <b>…</b> starts or ends inside a word: a letter right before <b> or
+    right after </b>, as in <b>συμπαραστάθηκε</b>ς."""
+    return bool(re.search(r'\w<b>|</b>\w', html))
+
+
 def usable_example(greek: str, english: str) -> bool:
     """Cooljugator's example usages are TV-subtitle lines. Many are not card material:
     fragments with "...", run-on lines of several sentences, OCR'd Latin letters inside
@@ -119,12 +141,10 @@ def format_example_usages(conj: dict, example_usages: dict, num_examples: int, l
             usage = template.format(greek=greek, english=english)
             logger.debug(f'Sample usage "{usage}"', indent=1)
 
-            verb_inflections = sorted(list(set([x for x in conj.values() if x > ''])), key=lambda x: (-len(x), x))
-            for inflection in verb_inflections:
-                m = re.search(rf'(?<!>)\b{inflection}\b(?!<)', usage)
-                if m:
-                    logger.debug(f'Bolding "{inflection}" in usage', indent=1)
-                    usage = usage[:m.start()] + f'<b>{inflection}</b>' + usage[m.end():]
+            usage = bold_forms(usage, conj.values())
+            if partial_bold(usage):
+                logger.debug(f'Skipping usage with a partly bolded word "{usage}"', indent=1)
+                continue
 
             usages.append(usage)
 
