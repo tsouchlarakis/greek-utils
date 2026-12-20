@@ -165,3 +165,39 @@ def test_template_labels_are_accented():
         assert label in template
     for label in ('>εγω<', '>εσυ<', '>αυτ(ος/η/ο)<'):
         assert label not in template
+
+
+def test_imperative_table_left_out_when_no_imperative_is_in_use():
+    from greek_utils.helpers import logger_setup
+    from greek_utils.verb_flashcard import conjugation_to_html, has_imperative
+
+    conj = {f'{t}_{p}': f'x{t}{p}' for t in ('present_simple', 'future_simple', 'past_aorist', 'past_imperfect')
+            for p in ('1sg', '2sg', '3sg', '1pl', '2pl', '3pl')}
+    logger = logger_setup(name='test_imperatives')
+    none = conj | {k: '' for k in ('imperative_imperfect_mood_2sg', 'imperative_imperfect_mood_2pl')} \
+        | {k: '—' for k in ('imperative_perfect_mood_2sg', 'imperative_perfect_mood_2pl')}
+    assert not has_imperative(none)
+    out = conjugation_to_html(none, logger)
+    assert out.count('<table') == 1 and 'Imperative' not in out and out.rstrip().endswith('</table>')
+
+    some = none | {'imperative_perfect_mood_2sg': 'γράψε'}
+    out = conjugation_to_html(some, logger)
+    assert out.count('<table') == 2 and 'Imperative' in out and 'γράψε' in out
+
+
+def test_corpus_examples_filtered_and_capped():
+    from greek_utils.verb_flashcard import usable_example
+
+    assert usable_example('Σου συμπαραστάθηκα.', "I've supported you.")
+    assert not usable_example('Αν θέλεις μπορούμε να φύγουμε.', 'lf you want we can leave.')
+    assert not usable_example('Αν δεν θέλετε να τον δείτε,', "If you don't want to see him,")
+    assert not usable_example('" Αγάπη μου, βγάλτε αυτά τα gIasses"', '"Sweetheart, take off those glasses."')
+    assert not usable_example('Ο Ντιν υπήρξε γλυκός... και τώρα του φέρεσαι σαν σκουπίδι.', 'Dean has been sweet.')
+    assert not usable_example('Σου συμπαραστάθηκα. Ξέρουμε πόσο σου αρέσει.', "I've supported you.")
+    assert not usable_example('Μπορείτε να παίζεις με τα αισθήματά μου ΑΠ θέλετε.', 'You can play all you want.')
+    # no subtitle examples unless asked for; then at most the number asked for
+    none = CliRunner().invoke(cli, ['verb-flashcard', '--verb', 'θέλω', '--stdout'])
+    assert none.exit_code == 0, none.output
+    assert '<em>' not in none.output
+    some = CliRunner().invoke(cli, ['verb-flashcard', '--verb', 'θέλω', '--stdout', '--num-examples', '2'])
+    assert 1 <= some.output.count('<em>') <= 2
