@@ -178,11 +178,11 @@ def test_imperative_table_left_out_when_no_imperative_is_in_use():
         | {k: '—' for k in ('imperative_perfect_mood_2sg', 'imperative_perfect_mood_2pl')}
     assert not has_imperative(none)
     out = conjugation_to_html(none, logger)
-    assert out.count('<table') == 1 and 'Imperative' not in out and out.rstrip().endswith('</table>')
+    assert out.count('<table') == 2 and 'Imperative' not in out and out.rstrip().endswith('</table>')
 
     some = none | {'imperative_perfect_mood_2sg': 'γράψε'}
     out = conjugation_to_html(some, logger)
-    assert out.count('<table') == 2 and 'Imperative' in out and 'γράψε' in out
+    assert out.count('<table') == 3 and 'Imperative' in out and 'γράψε' in out
 
 
 def test_corpus_examples_filtered_and_capped():
@@ -227,3 +227,18 @@ def test_every_dataset_example_bolds_whole_words(data):
     bad = [g for v in data.values() for g in v.get('example_usages') or {}
            if partial_bold(bold_forms(g, v['conjugation'].values()))]
     assert bad == []
+
+
+def test_tables_fit_a_phone_width():
+    """No table has more than three columns (person + two tenses), each fixed-layout with
+    wrapping cells, so nothing runs off a phone screen (Andoni, 2026-12-20)."""
+    import re
+    with open(join(ROOT, 'greek_utils', 'templates', 'verb_flashcard_template.html'), encoding='utf-8') as f:
+        template = f.read()
+    tables = re.findall(r'<table\b.*?</table>', template, re.DOTALL)
+    assert len(tables) == 3
+    for t in tables:
+        assert 'table-layout: fixed' in t
+        for row in re.findall(r'<tr>(.*?)</tr>', t, re.DOTALL):
+            assert len(re.findall(r'<t[dh]\b', row)) == 3
+        assert all('overflow-wrap: anywhere' in c for c in re.findall(r'<t[dh]\b[^>]*>', t))

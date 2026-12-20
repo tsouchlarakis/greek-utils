@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `verb-flashcard` lays the conjugation out as three narrow tables (present and future, the two pasts, the imperatives), each person + two columns with fixed layout and wrapping cells, so a phone screen shows every column. The five-column table ran off an iPhone screen
 - `verb-flashcard` adds no corpus example usages unless `--num-examples` asks for them: cooljugator's examples are TV-subtitle lines, often mistranslated (συνάδελφος as "fellow resident"). With `--num-examples`, only short, whole, single sentences without OCR noise are used
 - `verb-flashcard` leaves out the imperative table for a verb with no imperative in use, instead of a table of dashes
 - Packaging moved to uv: dependencies declared in `pyproject.toml`, locked in `uv.lock`; Python 3.12+ (`.python-version`)
