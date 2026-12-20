@@ -34,8 +34,10 @@ def conjugation_to_html(conj: dict, logger: logging.Logger) -> str:
     """
     Convert the conjugation dictionary output of `get_conjugation()`
     to HTML that will populate the Anki flashcard and will be automatically
-    parsed by Anki in tabular format. The imperative table is left out when the verb
-    has no imperative in use.
+    parsed by Anki in tabular format. Three narrow tables (present and future, the two
+    pasts, the imperatives) with fixed column widths, so a phone screen shows every column
+    without scrolling sideways (Andoni, 2026-12-20: the five-column table ran off the
+    iPhone screen). The imperative table is left out when the verb has no imperative in use.
     """
     logger.debug('Formatting conjugation dictionary to HTML')
 
@@ -51,7 +53,9 @@ def conjugation_to_html(conj: dict, logger: logging.Logger) -> str:
         html_template = html_template.format(**locals())
 
     if not has_imperative(vars(conj)):
-        html_template = html_template[:html_template.index('</table>') + len('</table>')]
+        # the imperative table is the template's last one
+        last = html_template.rindex('<table')
+        html_template = html_template[:html_template.rindex('</table>', 0, last) + len('</table>')]
 
     logger.debug('Created conjugation HTML')
     return html_template
