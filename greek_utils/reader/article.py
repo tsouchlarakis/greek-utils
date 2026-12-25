@@ -55,6 +55,12 @@ def _clean(text: str) -> str:
     return re.sub(r'\s+([,.;:!·»;)])', r'\1', text)
 
 
+def _paragraphs(container) -> list[str]:
+    """The text of a container's <p> elements, without captions, bylines and other short ones."""
+    paragraphs = [_clean(p.get_text()) for p in container.find_all('p')]
+    return [p for p in paragraphs if len(p) >= MIN_PARAGRAPH_CHARS]
+
+
 def parse_html(html: str, url: str | None = None) -> Article:
     soup = BeautifulSoup(html, 'html.parser')
     for tag in soup(['script', 'style', 'noscript', 'figure', 'aside', 'nav', 'footer', 'header']):
@@ -64,18 +70,23 @@ def parse_html(html: str, url: str | None = None) -> Article:
             continue  # an article's own header holds its headline
         tag.decompose()
 
-    container = soup.find('article') or soup.find('main') or soup.body or soup
+    for br in soup.find_all('br'):
+        br.replace_with('\n')  # get_text() would run the words on either side together
+
+    # A page can open with <article> teasers for other stories: take the <article> with the
+    # most text. <main> (which holds the comments too) and the whole page are for a page
+    # whose <article> elements have none.
+    articles = sorted(soup.find_all('article'), key=lambda a: -sum(map(len, _paragraphs(a))))
+    candidates = [c for c in (*articles[:1], soup.find('main'), soup.body) if c is not None]
+    container = next((c for c in candidates if _paragraphs(c)), candidates[0] if candidates else soup)
     h1 = container.find('h1') or soup.find('h1')
     title = h1.get_text(' ', strip=True) if h1 else ''
     if not title:
         title = _meta(soup, 'og:title') or (soup.title.get_text(strip=True) if soup.title else '')
 
-    paragraphs = [_clean(p.get_text()) for p in container.find_all('p')]
-    paragraphs = [p for p in paragraphs if len(p) >= MIN_PARAGRAPH_CHARS]
-
     return Article(
         title=title,
-        text='\n\n'.join(paragraphs),
+        text='\n\n'.join(_paragraphs(container)),
         url=url or _meta(soup, 'og:url'),
         outlet=_meta(soup, 'og:site_name'),
         author=_meta(soup, 'author', 'article:author') or _json_ld_author(soup),

@@ -18,7 +18,7 @@ from greek_utils.reader.adapt import (
     check_adaptation,
     excerpt,
 )
-from greek_utils.reader.article import load, parse_text
+from greek_utils.reader.article import load, parse_html, parse_text
 from greek_utils.reader.build import build
 from greek_utils.reader.gloss import SOURCE_DECK, SOURCE_GLOSBE, SOURCE_WIKTIONARY, GlossResolver, KaikkiDictionary
 from greek_utils.reader.targets import select_targets, targets_used
@@ -712,3 +712,40 @@ def test_the_first_word_under_the_title_is_not_an_invented_name():
     source = 'Οι φωτιές στην Κρήτη έσβησαν. Οι άνθρωποι μίλησαν.'
     report = check_adaptation('Φωτιές στην Κρήτη\n\nΚάτοικοι μίλησαν για τις φωτιές.', source, [], vocabulary)
     assert report.get('names').value == []
+
+
+# Articles as sites really mark them up
+
+PARAGRAPH = '<p>Η κυβέρνηση ανακοίνωσε σήμερα νέα μέτρα για την οικονομία της χώρας.</p>'
+
+
+def test_a_line_break_in_a_paragraph_separates_words():
+    article = parse_html(
+        '<article><p>Η πρώτη γραμμή του <b>κειμένου</b><br>Η δεύτερη γραμμή, με <i>Κ</i>ρήτη.</p></article>')
+    assert article.text == 'Η πρώτη γραμμή του κειμένου Η δεύτερη γραμμή, με Κρήτη.'
+
+
+def test_the_article_with_the_text_wins_over_a_teaser_before_it():
+    teaser = '<article class="teaser"><h1>Άλλη είδηση</h1><p>Δείτε επίσης.</p></article>'
+    article = parse_html(f'<body>{teaser}<article><h1>Τα μέτρα</h1>{PARAGRAPH}{PARAGRAPH}</article></body>')
+    assert article.title == 'Τα μέτρα'
+    assert article.text.count('ανακοίνωσε') == 2
+
+
+def test_comments_beside_the_article_are_not_part_of_it():
+    comments = '<section><p>Ένα πολύ μακρύ σχόλιο αναγνώστη για την είδηση αυτή.</p></section>' * 5
+    article = parse_html(f'<main><article><h1>Τα μέτρα</h1>{PARAGRAPH}</article>{comments}</main>')
+    assert 'σχόλιο' not in article.text and 'ανακοίνωσε' in article.text
+
+
+def test_an_article_element_with_no_text_falls_back_to_the_page():
+    article = parse_html(f'<body><article><h2>Διαφήμιση</h2></article><div><h1>Τα μέτρα</h1>{PARAGRAPH}</div></body>')
+    assert 'ανακοίνωσε' in article.text
+
+
+def test_the_excerpt_is_never_empty():
+    """The excerpt is the fallback "so there is always something to read"; an opening sentence
+    longer than the limit left it empty."""
+    text = 'Λένε ότι ' + 'πάρα ' * 200 + 'πολύ. Μικρή πρόταση.'
+    assert excerpt(text).startswith('Λένε ότι πάρα')
+    assert 'Μικρή' not in excerpt(text)
