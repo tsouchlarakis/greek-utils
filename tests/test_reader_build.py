@@ -674,3 +674,41 @@ def test_strict_retries_revise_the_draft_closest_to_passing(vocabulary, article,
     revised = prompts[2].split('Revise this previous draft to fix the listed failures:\n', 1)[1]
     assert revised == close.strip()
     assert 'numbers: not in the source: 3.000' in prompts[2]
+
+
+# Sentence boundaries
+
+@pytest.mark.parametrize(('text', 'expected'), [
+    ('Ο κ. Παπαδόπουλος μίλησε. Οι κκ. Βλάχος και Δήμου έφυγαν.',
+     ['Ο κ. Παπαδόπουλος μίλησε.', 'Οι κκ. Βλάχος και Δήμου έφυγαν.']),
+    ('Διάβασε Γ. Σεφέρη. Άρχισε στις 3.30 μ.μ. στην πλατεία.',
+     ['Διάβασε Γ. Σεφέρη.', 'Άρχισε στις 3.30 μ.μ. στην πλατεία.']),
+    ('Σε πόλεις, π.χ. Χανιά, βρέχει. Τέλος στις 5 μ.μ. Μετά φάγαμε.',
+     ['Σε πόλεις, π.χ. Χανιά, βρέχει.', 'Τέλος στις 5 μ.μ.', 'Μετά φάγαμε.']),
+    ('«Φύγε!» φώναξε. Ήρθε… και έφυγε.', ['«Φύγε!» φώναξε.', 'Ήρθε… και έφυγε.']),
+    ('Η γιορτή του χωριού\n\nΟι κάτοικοι χόρεψαν.', ['Η γιορτή του χωριού', 'Οι κάτοικοι χόρεψαν.']),
+    ('Πού πας; Πάμε! Ναι.', ['Πού πας;', 'Πάμε!', 'Ναι.']),
+    ('Του το είπα εγώ. Έφυγε.', ['Του το είπα εγώ.', 'Έφυγε.']),
+])
+def test_sentences_end_where_a_reader_would_end_them(text, expected):
+    assert sentences(text) == expected
+    # tokens point at the same sentences, at their place in the text
+    for tok in tokenize(text):
+        assert text[tok.start:tok.end] == tok.text
+        assert tok.text in expected[tok.sentence]
+
+
+def test_a_name_after_an_abbreviated_title_is_a_name():
+    vocabulary = Vocabulary()
+    states = {t.text: info.state for t, info in vocabulary.annotate('Χθες ο κ. Παπαδόπουλος μίλησε.')}
+    assert states['Παπαδόπουλος'] == NAME  # was a new word to learn
+    assert states['κ'] == FUNCTION
+
+
+def test_the_first_word_under_the_title_is_not_an_invented_name():
+    """The title has no full stop, so the body's first word was read as a capitalized word
+    in mid-sentence: a name, and one the source does not have."""
+    vocabulary = Vocabulary(frequent=['κάτοικος', 'μιλώ', 'φωτιά'])
+    source = 'Οι φωτιές στην Κρήτη έσβησαν. Οι άνθρωποι μίλησαν.'
+    report = check_adaptation('Φωτιές στην Κρήτη\n\nΚάτοικοι μίλησαν για τις φωτιές.', source, [], vocabulary)
+    assert report.get('names').value == []

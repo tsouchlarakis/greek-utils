@@ -26,9 +26,15 @@ TOKEN_RE = re.compile(
     rf"|(?P<word>{_LETTER}+(?:[{APOSTROPHES}]{_LETTER}+)*[{APOSTROPHES}]?)"
 )
 
-# A sentence runs up to terminal punctuation (. ! ; Greek question mark ; ellipsis),
-# optionally followed by a closing quote, then whitespace or the end of the text.
-SENTENCE_RE = re.compile(r".+?(?:[.!;;…]+[»”\"']?(?=\s|$)|$)", re.DOTALL)
+# A sentence may end at terminal punctuation (. ! ; Greek question mark ; ellipsis),
+# optionally followed by a closing quote, then whitespace; and always ends at a blank line,
+# so a title without a full stop is not joined to the text under it.
+SENTENCE_END_RE = re.compile(r"(?P<mark>[.!;;…]+)[»”\"']?(?=\s)|(?=\n[^\S\n]*\n)")
+# ... unless the text goes on in lower case («Φύγε!» φώναξε; στις 3.30 μ.μ. στην πλατεία)
+CONTINUES_RE = re.compile(r"[^\S\n]*\n?[^\S\n]*[«“\"'(]?[α-ωά-ώΐΰa-z]")
+# ... or the full stop belongs to an abbreviation that a name or an example follows:
+# ο κ. Παπαδόπουλος, Γ. Σεφέρης, π.χ. Χανιά.
+ABBREVIATION_RE = re.compile(r'(?<![\w.])(?:κ|κκ|κα|κας|δρ|Δρ|αγ|Αγ|καθ|βλ|δηλ|αρ|π\.χ|[Α-ΩΆ-Ώ])$')
 
 ACUTE = '́'
 
@@ -180,17 +186,32 @@ class Token:
         return self.text[:1].isupper()
 
 
+def sentence_spans(text: str) -> list[tuple[int, int]]:
+    """Start and end of each sentence with anything in it, in order."""
+    spans = []
+    start = 0
+    for m in SENTENCE_END_RE.finditer(text):
+        mark = m.group('mark')
+        if mark and CONTINUES_RE.match(text, m.end()):
+            continue
+        if mark == '.' and m.end() == m.end('mark') and ABBREVIATION_RE.search(text, start, m.start()):
+            continue
+        spans.append((start, m.end()))
+        start = m.end()
+    spans.append((start, len(text)))
+    return [(a, b) for a, b in spans if text[a:b].strip()]
+
+
 def sentences(text: str) -> list[str]:
     """Split text into sentences, keeping their punctuation."""
-    return [m.group(0).strip() for m in SENTENCE_RE.finditer(text) if m.group(0).strip()]
+    return [text[a:b].strip() for a, b in sentence_spans(text)]
 
 
 def tokenize(text: str) -> list[Token]:
     """Tokenize text into words and numbers, with sentence membership."""
     tokens = []
-    for s_idx, m_sent in enumerate(m for m in SENTENCE_RE.finditer(text) if m.group(0).strip()):
-        offset = m_sent.start()
-        sentence_text = m_sent.group(0)
+    for s_idx, (offset, sentence_end) in enumerate(sentence_spans(text)):
+        sentence_text = text[offset:sentence_end]
         first = True
         prev_end = 0
         for m in TOKEN_RE.finditer(sentence_text):
@@ -245,6 +266,7 @@ FUNCTION_WORDS = frozenset(fold(w) for w in '''
     ποιος ποια ποιο τι τίποτα κάτι κάθε
     οποίος οποία οποίο οποίου οποίας οποίων οποίους οποίες
     πολύ πιο ήδη ακόμα ακόμη επίσης μόνο έτσι εδώ εκεί τώρα όχι ναι
+    κ κκ κα κας
 '''.split())
 
 # Multi-word function phrases (compound prepositions and conjunctions), written as they
