@@ -280,7 +280,8 @@ def check_adaptation(text: str, source: str, targets: list[Target], vocabulary: 
 def excerpt(article_text: str, rules: Rules = DEFAULT_RULES) -> str:
     """
     The opening sentences of the article, up to the maximum length, in paragraphs. The
-    fallback text, so there is always something to read.
+    fallback text, so there is always something to read: the first sentence is kept however
+    long it is.
     """
     out_paragraphs = []
     count = 0
@@ -288,7 +289,7 @@ def excerpt(article_text: str, rules: Rules = DEFAULT_RULES) -> str:
         kept = []
         for sentence in sentences(paragraph):
             n = len(tokenize(sentence))
-            if count + n > rules.max_words:
+            if count and count + n > rules.max_words:
                 break
             kept.append(sentence)
             count += n
