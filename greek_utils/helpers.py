@@ -2,6 +2,7 @@ import click
 import logging
 import re
 import threading
+import unicodedata
 
 
 class ExtendedLogger(logging.Logger):
@@ -83,3 +84,10 @@ def logger_setup(name: str=__name__, level: int=logging.DEBUG) -> logging.Logger
 
     logger.setLevel(level)
     return logger
+
+
+def verb_key(typed: str) -> str:
+    """A verb as typed or pasted, as `verb_conjugations.json` spells its keys: lower case, no
+    surrounding space, accented letters as single characters (NFC). Text copied from a Mac
+    file name has them decomposed (α + U+0301)."""
+    return unicodedata.normalize('NFC', typed.strip().lower())

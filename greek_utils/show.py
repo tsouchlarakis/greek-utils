@@ -3,6 +3,8 @@ import json
 import termtables as tt
 from os.path import dirname, join
 
+from greek_utils.helpers import verb_key
+
 
 def print_conjugation_table(conjugation: dict) -> None:
     """
@@ -121,7 +123,7 @@ def show(verb: tuple, conjugations_json: str, num_examples: int) -> None:
     with open(conjugations_json, 'r') as f:
         verb_conjugations = json.load(f)
 
-    verb = [x.lower() for x in list(verb)]
+    verb = [verb_key(x) for x in verb]
     for verb_name in verb:
         if verb_name in verb_conjugations:
             verb_info = verb_conjugations[verb_name]
