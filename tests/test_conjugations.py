@@ -21,7 +21,7 @@ FIXTURES = join(dirname(__file__), 'fixtures')
 # Verbs whose table fails a check after the repair (637 before it). The repair has no
 # source for their cells, so verb-flashcard refuses them. Lower this when a repair lands;
 # never raise it.
-FAILING_CEILING = 440
+FAILING_CEILING = 397
 
 
 @pytest.fixture(scope='module')
