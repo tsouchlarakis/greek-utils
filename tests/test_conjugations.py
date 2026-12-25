@@ -13,7 +13,7 @@ import pytest
 from click.testing import CliRunner
 
 from greek_utils.cli import cli
-from greek_utils.conjugation_checks import conjugation_failures, paradigm_failures
+from greek_utils.conjugation_checks import conjugation_failures, malformed_cells, paradigm_failures
 from greek_utils.conjugation_repair import KaikkiVerbs, failing_verbs, repair
 
 ROOT = dirname(dirname(__file__))
@@ -242,3 +242,46 @@ def test_tables_fit_a_phone_width():
         for row in re.findall(r'<tr>(.*?)</tr>', t, re.DOTALL):
             assert len(re.findall(r'<t[dh]\b', row)) == 3
         assert all('overflow-wrap: anywhere' in c for c in re.findall(r'<t[dh]\b[^>]*>', t))
+
+
+# Verbs whose table passes the paradigm checks but holds a cell that is not a written Greek
+# word. verb-flashcard refuses them too. Lower this when a repair lands; never raise it.
+MALFORMED_CEILING = 22
+
+
+@pytest.mark.parametrize(('form', 'reason'), [
+    ('επέλεγόμουν', 'two stress marks'),
+    ('καθυστερησα', 'no stress mark'),
+    ('αρμόζεετε', 'stress before the third syllable from the end'),
+    ('χρείαζονταν', 'stress before the third syllable from the end'),
+    ('απoκλείετε', 'not a plain Greek word'),  # the o is Latin
+    (' καθαρίστηκα', 'not a plain Greek word'),
+    ('επίκηρυσσ', 'not a Greek word ending'),
+])
+def test_malformed_cells_are_found(form, reason):
+    conj = {'present_simple_1sg': 'γράφω', 'past_aorist_1sg': form}
+    assert malformed_cells(conj) == [('aorist', 0, reason)]
+
+
+@pytest.mark.parametrize('form', [
+    'θα πιω', 'πες', 'λες',  # one syllable, no stress mark
+    'αγκάλιασα', 'έφτιαξα', 'έλιωσα', 'ένιωθα', 'ήπιαμε',  # ια, ιω read as one syllable
+    'κελάηδησα', 'κορόιδεψα', 'καταπράυνα', 'θα πραΰνω',  # άη, όι; άυ and αΰ are two sounds
+    'ερχόταν(ε)', 'να ετοιμάζεσαι', '—', '-', '',
+    'ερχο\u0301μουν',  # a decomposed accent
+])
+def test_well_formed_cells_are_accepted(form):
+    assert malformed_cells({'present_simple_1sg': 'γράφω', 'past_imperfect_1sg': form}) == []
+
+
+def test_malformed_tables_only_fall(data):
+    malformed = [v for v, e in data.items()
+                 if malformed_cells(e['conjugation']) and not conjugation_failures(e['conjugation'])]
+    assert len(malformed) <= MALFORMED_CEILING
+
+
+@pytest.mark.parametrize('verb', ['αντιτίθεμαι', 'μελετιέμαι'])  # αντιτιθεμάόμουν; no forms at all
+def test_verb_flashcard_refuses_a_malformed_table(verb):
+    result = CliRunner().invoke(cli, ['verb-flashcard', '--verb', verb, '--stdout'])
+    assert result.exit_code != 0
+    assert '<table' not in result.output
