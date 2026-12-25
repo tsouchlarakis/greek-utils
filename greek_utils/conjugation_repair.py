@@ -7,7 +7,12 @@ voice, tense and person; without one, an αυτοί past that follows from the v
 back can pass the checks with a form that does not exist (φιγούρασου). A cell neither can
 repair stays as it is, and `verb-flashcard` refuses that verb.
 
-    python -m greek_utils.conjugation_repair --kaikki kaikki-el.jsonl [--conjugations-json PATH]
+Before that, the hand-checked corrections in data/conjugation_corrections.json are applied:
+cells cooljugator gets wrong in ways the checks cannot repair (επιλέγω's imperfect
+επέλεγόμουν for επέλεγα). Each entry names the wrong form it replaces, so a fresh scrape is
+corrected again and a cell the site has since fixed is left alone.
+
+    python -m greek_utils.conjugation_repair [--kaikki kaikki-el.jsonl] [--conjugations-json PATH]
 """
 
 import json
@@ -20,6 +25,7 @@ import click
 from greek_utils.conjugation_checks import cell_key, conjugation_failures
 
 DEFAULT_JSON = join(dirname(dirname(__file__)), 'verb_conjugations.json')
+CORRECTIONS_JSON = join(dirname(dirname(__file__)), 'data', 'conjugation_corrections.json')
 PERSON_TAGS = {
     '1sg': {'first-person', 'singular'},
     '2sg': {'second-person', 'singular'},
@@ -147,6 +153,28 @@ def repair(data: dict, kaikki: KaikkiVerbs) -> tuple[dict, dict[str, list[str]]]
     return out, changes
 
 
+def load_corrections(path: str = CORRECTIONS_JSON) -> dict[str, dict[str, list[str]]]:
+    """{verb: {cell key: [wrong form, right form]}}"""
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def apply_corrections(data: dict, corrections: dict[str, dict[str, list[str]]]) -> tuple[dict, int]:
+    """(corrected dataset, cells changed). A cell changes only while it holds exactly the
+    wrong form the correction names."""
+    out, changed = dict(data), 0
+    for verb, cells in corrections.items():
+        if verb not in data:
+            continue
+        conj = dict(data[verb].get('conjugation') or {})
+        for key, (wrong, right) in cells.items():
+            if conj.get(key) == wrong:
+                conj[key] = right
+                changed += 1
+        out[verb] = {**data[verb], 'conjugation': conj}
+    return out, changed
+
+
 def failing_verbs(data: dict) -> list[str]:
     return [verb for verb, entry in data.items() if conjugation_failures(entry.get('conjugation') or {})]
 
@@ -158,17 +186,20 @@ def dump(data: dict, path: str) -> None:
 
 
 @click.command()
-@click.option('--kaikki', 'kaikki_path', required=True, help='kaikki.org Greek extract (JSON lines).')
+@click.option('--kaikki', 'kaikki_path', help='kaikki.org Greek extract (JSON lines). Without it, only the '
+              'hand-checked corrections and the forms that follow from the verb\'s own cells are applied.')
 @click.option('--conjugations-json', default=DEFAULT_JSON, help='Dataset to repair in place.')
-def main(kaikki_path: str, conjugations_json: str) -> None:
+def main(kaikki_path: str | None, conjugations_json: str) -> None:
     with open(conjugations_json, encoding='utf-8') as f:
         data = json.load(f)
     before = failing_verbs(data)
-    kaikki = KaikkiVerbs.load(kaikki_path, words=set(before))
+    data, corrected = apply_corrections(data, load_corrections())
+    kaikki = KaikkiVerbs.load(kaikki_path, words=set(failing_verbs(data))) if kaikki_path else KaikkiVerbs([])
     repaired, changes = repair(data, kaikki)
     after = failing_verbs(repaired)
     dump(repaired, conjugations_json)
-    print(f'verbs failing a check: {len(before)} before, {len(after)} after; {len(changes)} verbs repaired')
+    print(f'verbs failing a check: {len(before)} before, {len(after)} after; '
+          f'{corrected} cells corrected by hand-checked entries, {len(changes)} verbs repaired')
 
 
 if __name__ == '__main__':
