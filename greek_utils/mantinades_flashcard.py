@@ -2,12 +2,19 @@ import click
 
 import pandas as pd
 import pyperclip
+import re
 import subprocess
+
+IMPORT_CSV = '/Users/Andoni/Desktop/mantinades_import.csv'
 
 
 def show_macos_dialog(message):
-    script = f'display dialog "{message}" with title "Mantinades Flashcard"'
-    subprocess.run(["osascript", "-e", script])
+    # The message quotes the clipboard, so it goes in as an argument. Inside the script a
+    # quotation mark would end the string and what follows would run as AppleScript.
+    script = '''on run argv
+    display dialog (item 1 of argv) with title "Mantinades Flashcard"
+end run'''
+    subprocess.run(["osascript", "-e", script, message])
 
 
 @click.command()
@@ -38,7 +45,8 @@ def mantinades_flashcard():
 
         anki_import_df = pd.DataFrame(columns=['front', 'back'])
 
-        mantinades_lst = clipboard_content.split('\n\n')
+        # One or more blank lines between mantinades, with or without spaces in them
+        mantinades_lst = re.split(r'\n(?:[^\S\n]*\n)+', clipboard_content.replace('\r\n', '\n'))
         for mantinada_str in mantinades_lst:
             lines = [x.strip() for x in mantinada_str.split('\n')]
             if len(lines) != 4:
@@ -56,7 +64,7 @@ def mantinades_flashcard():
             back = '<br>'.join(lines)
             anki_import_df.loc[len(anki_import_df)] = [front, back]
 
-        anki_import_df.to_csv('/Users/Andoni/Desktop/mantinades_import.csv', index=False, header=False, sep=';')
+        anki_import_df.to_csv(IMPORT_CSV, index=False, header=False, sep=';')
 
     except Exception as e:
         show_macos_dialog('Error: ' + str(e))
