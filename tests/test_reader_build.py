@@ -22,7 +22,7 @@ from greek_utils.reader.article import load, parse_html, parse_text
 from greek_utils.reader.build import build
 from greek_utils.reader.gloss import SOURCE_DECK, SOURCE_GLOSBE, SOURCE_WIKTIONARY, GlossResolver, KaikkiDictionary
 from greek_utils.reader.targets import select_targets, targets_used
-from greek_utils.reader.text import accent_position, fold, sentences, strict, tokenize
+from greek_utils.reader.text import accent_position, fold, is_spelled_quantity, sentences, strict, tokenize
 from greek_utils.reader.vocab import (
     FUNCTION,
     NAME,
@@ -749,3 +749,17 @@ def test_the_excerpt_is_never_empty():
     text = 'Λένε ότι ' + 'πάρα ' * 200 + 'πολύ. Μικρή πρόταση.'
     assert excerpt(text).startswith('Λένε ότι πάρα')
     assert 'Μικρή' not in excerpt(text)
+
+
+@pytest.mark.parametrize('word', ['δυόμισι', 'ενάμισι', 'μιάμιση', 'τρεισήμισι', 'τεσσεράμισι', 'δεκάξι',
+                                  'τρισεκατομμύρια'])
+def test_halves_and_trillions_are_spelled_out_numbers(word):
+    assert is_spelled_quantity(word)
+    source = 'Το έργο θα διαρκέσει πολύ.'
+    report = check_adaptation(f'Το έργο θα διαρκέσει {word} χρόνια.', source, [], Vocabulary())
+    assert not report.get('numbers').passed
+
+
+@pytest.mark.parametrize('word', ['μισή', 'ημίση', 'Αρτέμισι', 'δεκάξυλο'])
+def test_words_that_look_like_numbers_are_not(word):
+    assert not is_spelled_quantity(word)
