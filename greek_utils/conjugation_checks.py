@@ -9,6 +9,9 @@ They only catch what is wrong whatever the
 verb, and "—" (not in use) never fails.
 
 Plus one check from the issue: a first-person aorist εγώ that is not an aorist form.
+
+`malformed_cells` is separate: it asks of each cell, whatever the verb, whether it can be a
+written Greek word at all (one stress mark, on one of the last three syllables).
 """
 
 import re
@@ -138,3 +141,50 @@ def paradigm_failures(forms: dict[str, list[str]]) -> list[tuple[str, int, str]]
 def conjugation_failures(conj: dict) -> list[tuple[str, int, str]]:
     """`paradigm_failures` of a `verb_conjugations.json` conjugation."""
     return paradigm_failures(table_forms(conj))
+
+
+# Letter groups that are one vowel sound. An accent on the first letter (άι) or a dialytika
+# splits the pair, so neither is listed.
+_VOWEL = re.compile('αι|αί|ει|εί|οι|οί|υι|υί|ου|ού|αυ|αύ|ευ|εύ|ηυ|ηύ|[αεηιουωάέήίόύώϊϋΐΰ]')
+# An unstressed ι sound before another vowel, and an unstressed ι after a vowel, can join
+# its neighbour's syllable (αγκάλιασα, έφτιαξα, κελάηδησα, κορόιδεψα).
+_GLIDE = re.compile('(?:ει|οι|[ιυ])(?=[αεοωάέόώ]|ου|ού)|(?<=[αοάό])[ηιϊ]')
+_CELL = re.compile(r'(?:(?:θα|να) )?[α-ωά-ώΐΰ]+(?:\(ε\))?')
+_ACUTE = '\u0301'
+
+
+def _stresses(word: str) -> list[int]:
+    """Accents on each vowel sound of a word, in order."""
+    return [unicodedata.normalize('NFD', m.group()).count(_ACUTE) for m in _VOWEL.finditer(word)]
+
+
+def _malformed(form: str) -> str | None:
+    if not _CELL.fullmatch(form):
+        return 'not a plain Greek word'
+    word = re.sub(r'\(ε\)$', '', form.split(' ')[-1])
+    if re.search(r'ς.|σ$', word) or not re.search(r'[αεηιουωάέήίόύώϊϋΐΰςν]$', word):
+        return 'not a Greek word ending'
+    stresses = _stresses(word)
+    if sum(stresses) > 1:
+        return 'two stress marks'
+    # The fewest syllables the spelling allows: only what no reading can excuse is wrong.
+    shortest = _stresses(_GLIDE.sub('', word))
+    if sum(stresses) == 0:
+        return 'no stress mark' if len(shortest) > 1 else None
+    if 1 in shortest and len(shortest) - shortest.index(1) > 3:
+        return 'stress before the third syllable from the end'
+    return None
+
+
+def malformed_cells(conj: dict) -> list[tuple[str, int, str]]:
+    """(tense, person index, reason) for each cell that cannot be a Greek verb form, like
+    `conjugation_failures`: αντιτιθεμάόμουν, άρμοζεε, διαμαρτυρηθω. A table with no present
+    tense, and a learned aorist with the everyday endings glued on (έβην → έβηες), count too."""
+    forms = table_forms(conj)
+    out = [(tense, i, reason) for tense, cells in forms.items() for i, cell in enumerate(cells)
+           if _used(cell) and (reason := _malformed(unicodedata.normalize('NFC', cell)))]
+    if not any(_used(cell) for cell in forms['present']):
+        out.append(('present', 0, 'no present tense'))
+    if re.search(r'ηεσ$', _plain(forms['aorist'][1]).replace('ς', 'σ')):
+        out.append(('aorist', 1, 'not an aorist form'))
+    return out
