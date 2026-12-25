@@ -128,3 +128,6 @@ dmypy.json
 .pyre/
 .DS_Store
 mcp-server-*.log
+
+# Verbs saved by a scrape that was cut short; the next run resumes from them
+greek_utils/.tmp_verb_data/
