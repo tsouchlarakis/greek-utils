@@ -216,6 +216,12 @@
     "past_imperfect_3pl": ["έισβαλλόνταν", "εισέβαλλαν"],
     "past_imperfect_3sg": ["είσβαλλόταν", "εισέβαλλε"]
   },
+  "εκμεταλλεύομαι": {
+    "imperative_imperfect_mood_2pl": ["εκμεταλλευθείτε", "εκμεταλλεύεστε"],
+    "imperative_imperfect_mood_2sg": ["εκμεταλλεύσου", "—"],
+    "imperative_perfect_mood_2pl": ["εκμεταλλεύεστε", "εκμεταλλευθείτε"],
+    "imperative_perfect_mood_2sg": ["να εκμεταλλεύεσαι", "εκμεταλλεύσου"]
+  },
   "εκπέμπω": {
     "past_imperfect_1pl": ["εξέπεμπόμαστε", "εκπέμπαμε"],
     "past_imperfect_1sg": ["εξέπεμπόμουν", "εξέπεμπα"],
@@ -231,6 +237,12 @@
     "past_imperfect_2sg": ["εξέπνεόσουν", "εξέπνεες"],
     "past_imperfect_3pl": ["έξεπνεόνταν", "εξέπνεαν"],
     "past_imperfect_3sg": ["εξέπνεόταν", "εξέπνεε"]
+  },
+  "εκφράζομαι": {
+    "imperative_imperfect_mood_2pl": ["εκφραστείτε", "εκφράζεστε"],
+    "imperative_imperfect_mood_2sg": ["εκφράσου", "—"],
+    "imperative_perfect_mood_2pl": ["εκφράζεστε", "εκφραστείτε"],
+    "imperative_perfect_mood_2sg": ["να εκφράζεσαι", "εκφράσου"]
   },
   "εκφράζω": {
     "past_imperfect_1pl": ["εξέφραζόμαστε", "εκφράζαμε"],
@@ -272,6 +284,18 @@
   "εμπνέω": {
     "imperative_perfect_mood_2pl": ["έμπνευσετε", "εμπνεύστε"]
   },
+  "εμφανίζομαι": {
+    "imperative_imperfect_mood_2pl": ["εμφανιστείτε", "εμφανίζεστε"],
+    "imperative_imperfect_mood_2sg": ["εμφανίσου", "—"],
+    "imperative_perfect_mood_2pl": ["εμφανίζεστε", "εμφανιστείτε"],
+    "imperative_perfect_mood_2sg": ["να εμφανίζεσαι", "εμφανίσου"]
+  },
+  "εναντιώνομαι": {
+    "imperative_imperfect_mood_2pl": ["εναντιωθείτε", "εναντιώνεστε"],
+    "imperative_imperfect_mood_2sg": ["εναντιώσου", "—"],
+    "imperative_perfect_mood_2pl": ["εναντιώνεστε", "εναντιωθείτε"],
+    "imperative_perfect_mood_2sg": ["να εναντιώνεσαι", "εναντιώσου"]
+  },
   "ενδιαφέρω": {
     "past_imperfect_1pl": ["ενδιάφερόμαστε", "ενδιαφέραμε"],
     "past_imperfect_1sg": ["ενδιάφερόμουν", "ενδιέφερα"],
@@ -304,6 +328,12 @@
     "past_imperfect_3pl": ["επάναφερόνταν", "επανέφεραν"],
     "past_imperfect_3sg": ["επανάφερόταν", "επανέφερε"]
   },
+  "επεξεργάζομαι": {
+    "imperative_imperfect_mood_2pl": ["επεξεργαστείτε", "επεξεργάζεστε"],
+    "imperative_imperfect_mood_2sg": ["επεξεργάσου", "—"],
+    "imperative_perfect_mood_2pl": ["επεξεργάζεστε", "επεξεργαστείτε"],
+    "imperative_perfect_mood_2sg": ["να επεξεργάζεσαι", "επεξεργάσου"]
+  },
   "επιδοκιμάζω": {
     "past_imperfect_1pl": ["επιδοκίμαζόμαστε", "επιδοκιμάζαμε"],
     "past_imperfect_1sg": ["επιδοκίμαζόμουν", "επιδοκίμαζα"],
@@ -327,6 +357,24 @@
     "past_imperfect_2sg": ["επέστρεφόσουν", "επέστρεφες"],
     "past_imperfect_3pl": ["έπεστρεφόνταν", "επέστρεφαν"],
     "past_imperfect_3sg": ["επέστρεφόταν", "επέστρεφε"]
+  },
+  "ετοιμάζομαι": {
+    "imperative_imperfect_mood_2pl": ["ετοιμαστείτε", "ετοιμάζεστε"],
+    "imperative_imperfect_mood_2sg": ["ετοιμάσου", "—"],
+    "imperative_perfect_mood_2pl": ["ετοιμάζεστε", "ετοιμαστείτε"],
+    "imperative_perfect_mood_2sg": ["να ετοιμάζεσαι", "ετοιμάσου"]
+  },
+  "ευχαριστιέμαι": {
+    "imperative_imperfect_mood_2pl": ["ευχαριστηθείτε", "ευχαριστιέστε"],
+    "imperative_imperfect_mood_2sg": ["ευχαριστήσου", "—"],
+    "imperative_perfect_mood_2pl": ["ευχαριστιέστε", "ευχαριστηθείτε"],
+    "imperative_perfect_mood_2sg": ["να ευχαριστιέσαι", "ευχαριστήσου"]
+  },
+  "ζαλίζομαι": {
+    "imperative_imperfect_mood_2pl": ["ζαλιστείτε", "ζαλίζεστε"],
+    "imperative_imperfect_mood_2sg": ["ζαλίσου", "—"],
+    "imperative_perfect_mood_2pl": ["ζαλίζεστε", "ζαλιστείτε"],
+    "imperative_perfect_mood_2sg": ["να ζαλίζεσαι", "ζαλίσου"]
   },
   "ζαχαρώνω": {
     "future_simple_1pl": ["θα ζαχαρώσαουμε", "θα ζαχαρώσουμε"],
@@ -367,6 +415,12 @@
     "past_imperfect_3pl": ["έθιγόνταν", "έθιγαν"],
     "past_imperfect_3sg": ["έθιγόταν", "έθιγε"]
   },
+  "θυμούμαι": {
+    "imperative_imperfect_mood_2pl": ["θυμηθείτε", "θυμάστε"],
+    "imperative_imperfect_mood_2sg": ["θυμήσου", "—"],
+    "imperative_perfect_mood_2pl": ["θυμάστε", "θυμηθείτε"],
+    "imperative_perfect_mood_2sg": ["να θυμάσαι", "θυμήσου"]
+  },
   "θυμώνω": {
     "past_imperfect_1pl": ["θύμωνόμαστε", "θυμώναμε"],
     "past_imperfect_1sg": ["θύμωνόμουν", "θύμωνα"],
@@ -391,11 +445,33 @@
     "past_imperfect_3pl": ["ίσχύονταν", "ίσχυαν"],
     "past_imperfect_3sg": ["ίσχυόταν", "ίσχυε"]
   },
+  "κάθομαι": {
+    "imperative_imperfect_mood_2sg": ["κάτσε", "—"],
+    "imperative_perfect_mood_2sg": ["να κάθεσαι", "κάτσε"]
+  },
   "καίγω": {
     "imperative_perfect_mood_2sg": ["έκαψε", "κάψε"]
   },
+  "καθαρίζομαι": {
+    "imperative_imperfect_mood_2pl": ["καθαριστείτε", "καθαρίζεστε"],
+    "imperative_imperfect_mood_2sg": ["καθαρίσου", "—"],
+    "imperative_perfect_mood_2pl": ["καθαρίζεστε", "καθαριστείτε"],
+    "imperative_perfect_mood_2sg": ["να καθαρίζεσαι", "καθαρίσου"],
+    "past_aorist_1pl": [" καθαριστήκαμε", "καθαριστήκαμε"],
+    "past_aorist_1sg": [" καθαρίστηκα", "καθαρίστηκα"],
+    "past_aorist_2pl": [" καθαριστήκατε", "καθαριστήκατε"],
+    "past_aorist_2sg": [" καθαρίστηκες", "καθαρίστηκες"],
+    "past_aorist_3pl": [" καθαρίστηκαν", "καθαρίστηκαν"],
+    "past_aorist_3sg": [" καθαρίστηκε", "καθαρίστηκε"]
+  },
   "καθιστώ": {
     "imperative_perfect_mood_2pl": ["καθιστήστε", "καταστήστε"]
+  },
+  "καθρεφτίζομαι": {
+    "imperative_imperfect_mood_2pl": ["καθρεφτιστείτε", "καθρεφτίζεστε"],
+    "imperative_imperfect_mood_2sg": ["καθρεφτίσου", "—"],
+    "imperative_perfect_mood_2pl": ["καθρεφτίζεστε", "καθρεφτιστείτε"],
+    "imperative_perfect_mood_2sg": ["να καθρεφτίζεσαι", "καθρεφτίσου"]
   },
   "καθυστερώ": {
     "past_aorist_1pl": ["κάθυστερησαμε", "καθυστερήσαμε"],
@@ -403,6 +479,12 @@
     "past_aorist_2pl": ["κάθυστερησατε", "καθυστερήσατε"],
     "past_aorist_2sg": ["καθυστερησες", "καθυστέρησες"],
     "past_aorist_3sg": ["καθυστερησε", "καθυστέρησε"]
+  },
+  "καλύπτομαι": {
+    "imperative_imperfect_mood_2pl": ["καλυφτείτε", "καλύπτεστε"],
+    "imperative_imperfect_mood_2sg": ["καλύψου", "—"],
+    "imperative_perfect_mood_2pl": ["καλύπτεστε", "καλυφτείτε"],
+    "imperative_perfect_mood_2sg": ["να καλύπτεσαι", "καλύψου"]
   },
   "καταδικάζω": {
     "past_imperfect_1pl": ["καταδίκαζόμαστε", "καταδικάζαμε"],
@@ -435,6 +517,13 @@
     "past_imperfect_2sg": ["κατέλυόσουν", "κατέλυες"],
     "past_imperfect_3pl": ["κάτελύονταν", "κατέλυαν"],
     "past_imperfect_3sg": ["κατέλυόταν", "κατέλυε"]
+  },
+  "καταπιάνομαι": {
+    "imperative_imperfect_mood_2pl": ["καταπιαστείτε", "καταπιάνεστε"],
+    "imperative_imperfect_mood_2sg": ["καταπιάσου", "—"],
+    "imperative_perfect_mood_2pl": ["καταπιάνεστε", "καταπιαστείτε"],
+    "imperative_perfect_mood_2sg": ["να καταπιάνεσαι", "καταπιάσου"],
+    "past_imperfect_3pl": ["καταπίανονταν", "καταπιάνονταν"]
   },
   "καταπλέω": {
     "past_imperfect_1pl": ["κατέπλεόμαστε", "καταπλέαμε"],
@@ -471,6 +560,18 @@
     "past_imperfect_2sg": ["κινδύνευόσουν", "κινδύνευες"],
     "past_imperfect_3sg": ["κινδύνευόταν", "κινδύνευε"]
   },
+  "κινούμαι": {
+    "imperative_imperfect_mood_2pl": ["κινηθείτε", "κινείστε"],
+    "imperative_imperfect_mood_2sg": ["κινήσου", "—"],
+    "imperative_perfect_mood_2pl": ["κινάστε", "κινηθείτε"],
+    "imperative_perfect_mood_2sg": ["κινείστε", "κινήσου"],
+    "past_imperfect_1pl": ["κινόμαστε", "κινούμασταν"],
+    "past_imperfect_1sg": ["κινόμουν", "κινούμουν"],
+    "past_imperfect_2pl": ["κινόσαστε", "κινούσασταν"],
+    "past_imperfect_2sg": ["κινόσουν", "κινούσουν"],
+    "past_imperfect_3pl": ["κίνονταν", "κινούνταν"],
+    "past_imperfect_3sg": ["κινόταν", "κινούνταν"]
+  },
   "κλέβω": {
     "past_imperfect_1pl": ["έκλεβόμαστε", "κλέβαμε"],
     "past_imperfect_1sg": ["έκλεβόμουν", "έκλεβα"],
@@ -486,6 +587,30 @@
     "past_imperfect_2sg": ["έκλινόσουν", "έκλινες"],
     "past_imperfect_3pl": ["έκλινόνταν", "έκλιναν"],
     "past_imperfect_3sg": ["έκλινόταν", "έκλινε"]
+  },
+  "κοιμούμαι": {
+    "imperative_imperfect_mood_2pl": ["κοιμηθείτε", "κοιμάστε"],
+    "imperative_imperfect_mood_2sg": ["κοιμήσου", "—"],
+    "imperative_perfect_mood_2pl": ["κοιμάστε", "κοιμηθείτε"],
+    "imperative_perfect_mood_2sg": ["να κοιμάσαι", "κοιμήσου"]
+  },
+  "κουράζομαι": {
+    "future_simple_1pl": ["θα κουρασθούμε", "θα κουραστούμε"],
+    "future_simple_1sg": ["θα κουρασθώ", "θα κουραστώ"],
+    "future_simple_2pl": ["θα κουρασθείτε", "θα κουραστείτε"],
+    "future_simple_2sg": ["θα κουρασθείς", "θα κουραστείς"],
+    "future_simple_3pl": ["θα κουρασθούν", "θα κουραστούν"],
+    "future_simple_3sg": ["θα κουρασθεί", "θα κουραστεί"],
+    "imperative_imperfect_mood_2pl": ["κουρασθείτε", "κουράζεστε"],
+    "imperative_imperfect_mood_2sg": ["κουράσσου", "—"],
+    "imperative_perfect_mood_2pl": ["κουράζεστε", "κουραστείτε"],
+    "imperative_perfect_mood_2sg": ["να κουράζεσαι", "κουράσου"],
+    "past_aorist_1pl": ["κουρασθήκαμε", "κουραστήκαμε"],
+    "past_aorist_1sg": ["κουράσθηκα", "κουράστηκα"],
+    "past_aorist_2pl": ["κουρασθήκατε", "κουραστήκατε"],
+    "past_aorist_2sg": ["κουράσθηκες", "κουράστηκες"],
+    "past_aorist_3pl": ["κουράσθηκαν", "κουράστηκαν"],
+    "past_aorist_3sg": ["κουράσθηκε", "κουράστηκε"]
   },
   "κράζω": {
     "past_imperfect_1pl": ["έκραζόμαστε", "κράζαμε"],
@@ -527,6 +652,12 @@
     "past_imperfect_3pl": ["λόνταν", "λήστευαν"],
     "past_imperfect_3sg": ["λήστευόταν", "λήστευε"]
   },
+  "λούζομαι": {
+    "imperative_imperfect_mood_2pl": ["λουστείτε", "λούζεστε"],
+    "imperative_imperfect_mood_2sg": ["λούσου", "—"],
+    "imperative_perfect_mood_2pl": ["λούζεστε", "λουστείτε"],
+    "imperative_perfect_mood_2sg": ["να λούζεσαι", "λούσου"]
+  },
   "λούζω": {
     "past_imperfect_1pl": ["έλουζόμαστε", "λούζαμε"],
     "past_imperfect_1sg": ["έλουζόμουν", "έλουζα"],
@@ -542,6 +673,12 @@
     "past_imperfect_2sg": ["μάγευόσουν", "μάγευες"],
     "past_imperfect_3pl": ["μάγεύονταν", "μάγευαν"],
     "past_imperfect_3sg": ["μάγευόταν", "μάγευε"]
+  },
+  "μαζεύομαι": {
+    "imperative_imperfect_mood_2pl": ["μαζευτείτε", "μαζεύεστε"],
+    "imperative_imperfect_mood_2sg": ["μαζέψου", "—"],
+    "imperative_perfect_mood_2pl": ["μαζεύεστε", "μαζευτείτε"],
+    "imperative_perfect_mood_2sg": ["να μαζεύεσαι", "μαζέψου"]
   },
   "μετατρέπω": {
     "past_imperfect_1pl": ["μετέτρεπόμαστε", "μετατρέπαμε"],
@@ -573,6 +710,18 @@
     "past_imperfect_3pl": ["μέταφραζόνταν", "μετέφραζαν"],
     "past_imperfect_3sg": ["μετάφραζόταν", "μετέφραζε"]
   },
+  "μεταχειρίζομαι": {
+    "imperative_imperfect_mood_2pl": ["μεταχειριστείτε", "μεταχειρίζεστε"],
+    "imperative_imperfect_mood_2sg": ["μεταχειρίσου", "—"],
+    "imperative_perfect_mood_2pl": ["μεταχειρίζεστε", "μεταχειριστείτε"],
+    "imperative_perfect_mood_2sg": ["να μεταχειρίζεσαι", "μεταχειρίσου"]
+  },
+  "μπλέκομαι": {
+    "imperative_imperfect_mood_2pl": ["μπλεχτείτε", "μπλέκεστε"],
+    "imperative_imperfect_mood_2sg": ["μπλέξου", "—"],
+    "imperative_perfect_mood_2pl": ["μπλέκεστε", "μπλεχτείτε"],
+    "imperative_perfect_mood_2sg": ["να μπλέκεσαι", "μπλέξου"]
+  },
   "νιώθω": {
     "imperative_imperfect_mood_2sg": ["ένιωθε", "νιώθε"],
     "imperative_perfect_mood_2sg": ["ένιωσε", "νιώσε"]
@@ -580,6 +729,24 @@
   "νοιώθω": {
     "imperative_imperfect_mood_2sg": ["ένοιωθε", "νοιώθε"],
     "imperative_perfect_mood_2sg": ["ένοιωσε", "νοιώσε"]
+  },
+  "ντύνομαι": {
+    "future_simple_1pl": ["θα ντηθούμε", "θα ντυθούμε"],
+    "future_simple_1sg": ["θα ντηθώ", "θα ντυθώ"],
+    "future_simple_2pl": ["θα ντηθείτε", "θα ντυθείτε"],
+    "future_simple_2sg": ["θα ντηθείς", "θα ντυθείς"],
+    "future_simple_3pl": ["θα ντηθούν", "θα ντυθούν"],
+    "future_simple_3sg": ["θα ντηθεί", "θα ντυθεί"],
+    "imperative_imperfect_mood_2pl": ["ντυθείτε", "ντύνεστε"],
+    "imperative_imperfect_mood_2sg": ["ντύσου", "—"],
+    "imperative_perfect_mood_2pl": ["ντύνεστε", "ντυθείτε"],
+    "imperative_perfect_mood_2sg": ["να ντύνεσαι", "ντύσου"],
+    "past_aorist_1pl": ["ντηθήκαμε", "ντυθήκαμε"],
+    "past_aorist_1sg": ["ντήθηκα", "ντύθηκα"],
+    "past_aorist_2pl": ["ντηθήκατε", "ντυθήκατε"],
+    "past_aorist_2sg": ["ντήθηκες", "ντύθηκες"],
+    "past_aorist_3pl": ["ντήθηκαν", "ντύθηκαν"],
+    "past_aorist_3sg": ["ντήθηκε", "ντύθηκε"]
   },
   "ξαίνω": {
     "future_simple_1pl": ["θα ξύνουμε", "θα ξάνουμε"],
@@ -606,6 +773,12 @@
   },
   "ξαναμπαίνω": {
     "imperative_imperfect_mood_2sg": ["ξαναμπαίνε", "ξανάμπαινε"]
+  },
+  "ξεκουράζομαι": {
+    "imperative_imperfect_mood_2pl": ["ξεκουραστείτε", "ξεκουράζεστε"],
+    "imperative_imperfect_mood_2sg": ["ξεκουράσου", "—"],
+    "imperative_perfect_mood_2pl": ["ξεκουράζεστε", "ξεκουραστείτε"],
+    "imperative_perfect_mood_2sg": ["να ξεκουράζεσαι", "ξεκουράσου"]
   },
   "ξεκουράζω": {
     "past_imperfect_1pl": ["ξεκούραζόμαστε", "ξεκουράζαμε"],
@@ -650,6 +823,12 @@
     "present_simple_2sg": ["ξεκαλουπώνεις", "ξεπαλουκώνεις"],
     "present_simple_3pl": ["ξεκαλουπώνουνε", "ξεπαλουκώνουνε"],
     "present_simple_3sg": ["ξεκαλουπώνει", "ξεπαλουκώνει"]
+  },
+  "ξυρίζομαι": {
+    "imperative_imperfect_mood_2pl": ["ξυριστείτε", "ξυρίζεστε"],
+    "imperative_imperfect_mood_2sg": ["ξυρίσου", "—"],
+    "imperative_perfect_mood_2pl": ["ξυρίζεστε", "ξυριστείτε"],
+    "imperative_perfect_mood_2sg": ["να ξυρίζεσαι", "ξυρίσου"]
   },
   "ολισθαίνω": {
     "future_simple_1pl": ["θα ολισθύνουμε", "θα ολισθήσουμε"],
@@ -813,6 +992,25 @@
     "past_imperfect_3pl": ["παρομόιαζόνταν", "παρομοίαζαν"],
     "past_imperfect_3sg": ["παρομοίαζόταν", "παρομοίαζε"]
   },
+  "παρουσιάζομαι": {
+    "future_simple_1pl": ["θα παρουσιασθούμε", "θα παρουσιαστούμε"],
+    "future_simple_1sg": ["θα παρουσιασθώ", "θα παρουσιαστώ"],
+    "future_simple_2pl": ["θα παρουσιασθείτε", "θα παρουσιαστείτε"],
+    "future_simple_2sg": ["θα παρουσιασθείς", "θα παρουσιαστείς"],
+    "future_simple_3pl": ["θα παρουσιασθούν", "θα παρουσιαστούν"],
+    "future_simple_3sg": ["θα παρουσιασθεί", "θα παρουσιαστεί"],
+    "imperative_imperfect_mood_2pl": ["παρουσιασθείτε", "παρουσιάζεστε"],
+    "imperative_imperfect_mood_2sg": ["παρουσιάσσου", "—"],
+    "imperative_perfect_mood_2pl": ["παρουσιάζεστε", "παρουσιαστείτε"],
+    "imperative_perfect_mood_2sg": ["να παρουσιάζεσαι", "παρουσιάσου"],
+    "past_aorist_1pl": ["παρουσιασθήκαμε", "παρουσιαστήκαμε"],
+    "past_aorist_1sg": ["παρουσιάσθηκα", "παρουσιάστηκα"],
+    "past_aorist_2pl": ["παρουσιασθήκατε", "παρουσιαστήκατε"],
+    "past_aorist_2sg": ["παρουσιάσθηκες", "παρουσιάστηκες"],
+    "past_aorist_3pl": ["παρουσιάσθηκαν", "παρουσιάστηκαν"],
+    "past_aorist_3sg": ["παρουσιάσθηκε", "παρουσιάστηκε"],
+    "past_imperfect_3pl": ["παρουσίαζονταν", "παρουσιάζονταν"]
+  },
   "πείθω": {
     "past_imperfect_1pl": ["έπειθόμαστε", "πείθαμε"],
     "past_imperfect_1sg": ["έπειθόμουν", "έπειθα"],
@@ -853,6 +1051,12 @@
     "past_imperfect_3pl": ["περίεστρεφόνταν", "περιέστρεφαν"],
     "past_imperfect_3sg": ["περιέστρεφόταν", "περιέστρεφε"]
   },
+  "πετάγομαι": {
+    "imperative_imperfect_mood_2pl": ["πεταχτείτε", "πετάγεστε"],
+    "imperative_imperfect_mood_2sg": ["πετάξου", "—"],
+    "imperative_perfect_mood_2pl": ["πετάγεστε", "πεταχτείτε"],
+    "imperative_perfect_mood_2sg": ["να πετάγεσαι", "πετάξου"]
+  },
   "πετυχαίνω": {
     "imperative_perfect_mood_2pl": ["επιτύχετε", "πετύχετε"]
   },
@@ -863,6 +1067,12 @@
     "past_imperfect_2sg": ["πίεζόσουν", "πίεζες"],
     "past_imperfect_3pl": ["πίεζόνταν", "πίεζαν"],
     "past_imperfect_3sg": ["πίεζόταν", "πίεζε"]
+  },
+  "πλένομαι": {
+    "imperative_imperfect_mood_2pl": ["πλυθείτε", "πλένεστε"],
+    "imperative_imperfect_mood_2sg": ["πλύσου", "—"],
+    "imperative_perfect_mood_2pl": ["πλένεστε", "πλυθείτε"],
+    "imperative_perfect_mood_2sg": ["να πλένεσαι", "πλύσου"]
   },
   "πλέω": {
     "past_imperfect_1pl": ["έπλεόμαστε", "πλέαμε"],
@@ -907,6 +1117,12 @@
     "past_imperfect_3pl": ["πρόβάλλονταν", "πρόβαλλαν"],
     "past_imperfect_3sg": ["πρόβαλλόταν", "πρόβαλλε"]
   },
+  "προετοιμάζομαι": {
+    "imperative_imperfect_mood_2pl": ["προετοιμαστείτε", "προετοιμάζεστε"],
+    "imperative_imperfect_mood_2sg": ["προετοιμάσου", "—"],
+    "imperative_perfect_mood_2pl": ["προετοιμάζεστε", "προετοιμαστείτε"],
+    "imperative_perfect_mood_2sg": ["να προετοιμάζεσαι", "προετοιμάσου"]
+  },
   "προλαβαίνω": {
     "imperative_perfect_mood_2sg": ["πόλαβε", "πρόλαβε"]
   },
@@ -932,6 +1148,10 @@
     "past_imperfect_2sg": ["προσέλκυόσουν", "προσέλκυες"],
     "past_imperfect_3pl": ["πρόσελκύονταν", "προσέλκυαν"],
     "past_imperfect_3sg": ["προσέλκυόταν", "προσέλκυε"]
+  },
+  "προσεύχομαι": {
+    "imperative_imperfect_mood_2sg": ["προσευχήσου", "—"],
+    "imperative_perfect_mood_2sg": ["να προσεύχεσαι", "προσευχήσου"]
   },
   "προσκρούω": {
     "past_aorist_1sg": ["προσκρούσα", "προσέκρουσα"],
@@ -982,6 +1202,10 @@
     "past_imperfect_3pl": ["ρίσκαρόνταν", "ρίσκαραν"],
     "past_imperfect_3sg": ["ρίσκαρόταν", "ρίσκαρε"]
   },
+  "σέβομαι": {
+    "imperative_imperfect_mood_2sg": ["σεβάσου", "—"],
+    "imperative_perfect_mood_2sg": ["να σέβεσαι", "σεβάσου"]
+  },
   "σαγηνεύω": {
     "imperative_imperfect_mood_2sg": ["σαγηνεύε", "σαγήνευε"],
     "imperative_perfect_mood_2sg": ["σαγηνεύσε", "σαγήνευσε"]
@@ -993,6 +1217,12 @@
     "past_imperfect_2sg": ["σέρβιρόσουν", "σέρβιρες"],
     "past_imperfect_3pl": ["σέρβιρόνταν", "σέρβιραν"],
     "past_imperfect_3sg": ["σέρβιρόταν", "σέρβιρε"]
+  },
+  "σηκώνομαι": {
+    "imperative_imperfect_mood_2pl": ["σηκωθείτε", "σηκώνεστε"],
+    "imperative_imperfect_mood_2sg": ["σηκώσου", "—"],
+    "imperative_perfect_mood_2pl": ["σηκώνεστε", "σηκωθείτε"],
+    "imperative_perfect_mood_2sg": ["να σηκώνεσαι", "σηκώσου"]
   },
   "σκάζω": {
     "past_aorist_1pl": ["σκάζαμε", "σκάσαμε"],
@@ -1006,6 +1236,11 @@
     "past_imperfect_2sg": ["έσκαζόσουν", "έσκαζες"],
     "past_imperfect_3pl": ["έσκαζόνταν", "έσκαζαν"],
     "past_imperfect_3sg": ["έσκαζόταν", "έσκαζε"]
+  },
+  "σκέπτομαι": {
+    "imperative_imperfect_mood_2pl": ["σκεφτείτε", "σκέπτεστε"],
+    "imperative_perfect_mood_2pl": ["σκέπτεστε", "σκεφτείτε"],
+    "past_aorist_3pl": ["σκέφθηκαν", "σκέφτηκαν"]
   },
   "σκύβω": {
     "past_imperfect_1pl": ["έσκυβόμαστε", "σκύβαμε"],
@@ -1039,6 +1274,12 @@
     "past_imperfect_3pl": ["έσταζόνταν", "έσταζαν"],
     "past_imperfect_3sg": ["έσταζόταν", "έσταζε"]
   },
+  "στηρίζομαι": {
+    "imperative_imperfect_mood_2pl": ["στηριχτείτε", "στηρίζεστε"],
+    "imperative_imperfect_mood_2sg": ["στηρίξου", "—"],
+    "imperative_perfect_mood_2pl": ["στηρίζεστε", "στηριχτείτε"],
+    "imperative_perfect_mood_2sg": ["να στηρίζεσαι", "στηρίξου"]
+  },
   "στρέφω": {
     "past_imperfect_1pl": ["έστρεφόμαστε", "στρέφαμε"],
     "past_imperfect_1sg": ["έστρεφόμουν", "έστρεφα"],
@@ -1071,6 +1312,12 @@
     "past_imperfect_3pl": ["σόνταν", "συνέλεγαν"],
     "past_imperfect_3sg": ["σύλλεγόταν", "συνέλεγε"]
   },
+  "συμβουλεύομαι": {
+    "imperative_imperfect_mood_2pl": ["συμβουλευθείτε", "συμβουλεύεστε"],
+    "imperative_imperfect_mood_2sg": ["συμβουλεύσου", "—"],
+    "imperative_perfect_mood_2pl": ["συμβουλεύεστε", "συμβουλευθείτε"],
+    "imperative_perfect_mood_2sg": ["να συμβουλεύεσαι", "συμβουλεύσου"]
+  },
   "συμβουλεύω": {
     "past_imperfect_1pl": ["συμβούλευόμαστε", "συμβουλεύαμε"],
     "past_imperfect_1sg": ["συμβούλευόμουν", "συμβούλευα"],
@@ -1093,6 +1340,18 @@
     "past_imperfect_2sg": ["συνέπλεόσουν", "συνέπλεες"],
     "past_imperfect_3pl": ["σύνεπλεόνταν", "συνέπλεαν"],
     "past_imperfect_3sg": ["συνέπλεόταν", "συνέπλεε"]
+  },
+  "συναγωνίζομαι": {
+    "imperative_imperfect_mood_2pl": ["συναγωνιστείτε", "συναγωνίζεστε"],
+    "imperative_imperfect_mood_2sg": ["συναγωνίσου", "—"],
+    "imperative_perfect_mood_2pl": ["συναγωνίζεστε", "συναγωνιστείτε"],
+    "imperative_perfect_mood_2sg": ["να συναγωνίζεσαι", "συναγωνίσου"]
+  },
+  "συναντιέμαι": {
+    "imperative_imperfect_mood_2pl": ["συναντηθείτε", "συναντιέστε"],
+    "imperative_imperfect_mood_2sg": ["συναντήσου", "—"],
+    "imperative_perfect_mood_2pl": ["συναντιέστε", "συναντηθείτε"],
+    "imperative_perfect_mood_2sg": ["να συναντιέσαι", "συναντήσου"]
   },
   "συνδέω": {
     "past_aorist_1sg": ["σύνδεσα", "συνέδεσα"],
@@ -1128,6 +1387,12 @@
     "past_imperfect_2sg": ["σύρρεόσουν", "συνέρρεες"],
     "past_imperfect_3pl": ["σνταν", "συνέρρεαν"],
     "past_imperfect_3sg": ["σύρρεόταν", "συνέρρεε"]
+  },
+  "σφίγγομαι": {
+    "imperative_imperfect_mood_2pl": ["σφιχτείτε", "σφίγγεστε"],
+    "imperative_imperfect_mood_2sg": ["σφίξου", "—"],
+    "imperative_perfect_mood_2pl": ["σφίγγεστε", "σφιχτείτε"],
+    "imperative_perfect_mood_2sg": ["να σφίγγεσαι", "σφίξου"]
   },
   "σωπαίνω": {
     "future_simple_1pl": ["θα σωπύνουμε", "θα σωπάσουμε"],
@@ -1174,6 +1439,12 @@
     "past_imperfect_3pl": ["ύπεκλεπτόνταν", "υπέκλεπταν"],
     "past_imperfect_3sg": ["υπέκλεπτόταν", "υπέκλεπτε"]
   },
+  "υποκλίνομαι": {
+    "imperative_imperfect_mood_2pl": ["υποκλιθείτε", "υποκλίνεστε"],
+    "imperative_imperfect_mood_2sg": ["υποκλίσου", "—"],
+    "imperative_perfect_mood_2pl": ["υποκλίνεστε", "υποκλιθείτε"],
+    "imperative_perfect_mood_2sg": ["να υποκλίνεσαι", "υποκλίσου"]
+  },
   "υποκύπτω": {
     "past_imperfect_1pl": ["υπέκυπτόμαστε", "υποκύπταμε"],
     "past_imperfect_1sg": ["υπέκυπτόμουν", "υπέκυπτα"],
@@ -1204,9 +1475,33 @@
     "past_imperfect_3pl": ["έφεγγόνταν", "έφεγγαν"],
     "past_imperfect_3sg": ["έφεγγόταν", "έφεγγε"]
   },
+  "φέρομαι": {
+    "imperative_imperfect_mood_2pl": ["φερθείτε", "φέρεστε"],
+    "imperative_imperfect_mood_2sg": ["φέρσου", "—"],
+    "imperative_perfect_mood_2pl": ["φέρεστε", "φερθείτε"],
+    "imperative_perfect_mood_2sg": ["να φέρεσαι", "φέρσου"]
+  },
+  "φαντάζομαι": {
+    "imperative_imperfect_mood_2pl": ["φανταστείτε", "φαντάζεστε"],
+    "imperative_imperfect_mood_2sg": ["φαντάσου", "—"],
+    "imperative_perfect_mood_2pl": ["φαντάζεστε", "φανταστείτε"],
+    "imperative_perfect_mood_2sg": ["να φαντάζεσαι", "φαντάσου"]
+  },
   "φθάνω": {
     "imperative_imperfect_mood_2sg": ["έφθανε", "φθάνε"],
     "imperative_perfect_mood_2sg": ["έφθασε", "φθάσε"]
+  },
+  "φιλιέμαι": {
+    "imperative_imperfect_mood_2pl": ["φιληθείτε", "φιλιέστε"],
+    "imperative_imperfect_mood_2sg": ["φιλήσου", "—"],
+    "imperative_perfect_mood_2pl": ["φιλιέστε", "φιληθείτε"],
+    "imperative_perfect_mood_2sg": ["να φιλιέσαι", "φιλήσου"]
+  },
+  "φοβούμαι": {
+    "imperative_imperfect_mood_2pl": ["φοβηθείτε", "φοβάστε"],
+    "imperative_imperfect_mood_2sg": ["φοβήσου", "—"],
+    "imperative_perfect_mood_2pl": ["φοβάστε", "φοβηθείτε"],
+    "imperative_perfect_mood_2sg": ["να φοβάσαι", "φοβήσου"]
   },
   "φτάνω": {
     "imperative_imperfect_mood_2sg": ["έφτανε", "φτάνε"],
@@ -1219,6 +1514,12 @@
     "past_imperfect_2sg": ["έφτυνόσουν", "έφτυνες"],
     "past_imperfect_3pl": ["έφτυνόνταν", "έφτυναν"],
     "past_imperfect_3sg": ["έφτυνόταν", "έφτυνε"]
+  },
+  "φυλάγομαι": {
+    "imperative_imperfect_mood_2pl": ["φυλαχτείτε", "φυλάγεστε"],
+    "imperative_imperfect_mood_2sg": ["φυλάξου", "—"],
+    "imperative_perfect_mood_2pl": ["φυλάγεστε", "φυλαχτείτε"],
+    "imperative_perfect_mood_2sg": ["να φυλάγεσαι", "φυλάξου"]
   },
   "φυτρώνω": {
     "past_imperfect_1pl": ["φύτρωνόμαστε", "φυτρώναμε"],

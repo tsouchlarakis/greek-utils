@@ -6,7 +6,9 @@ import unicodedata
 from os.path import dirname, join
 
 import pytest
+from click.testing import CliRunner
 
+from greek_utils.cli import cli
 from greek_utils.conjugation_checks import conjugation_failures
 from greek_utils.conjugation_repair import apply_corrections, load_corrections
 
@@ -110,3 +112,25 @@ def test_imperatives_of_common_verbs(data):
     assert [imperative('νιώθω', a) for a in ('imperfect', 'perfect')] == ['νιώθε', 'νιώσε']
     assert imperative('υπάρχω', 'perfect') == 'ύπαρξε'
     assert imperative('προλαβαίνω', 'perfect') == 'πρόλαβε'  # was πόλαβε
+
+
+def test_reflexive_verbs_have_their_imperatives_in_the_right_columns(data):
+    """cooljugator lists ετοιμάσου / ετοιμαστείτε as the imperfective and "να ετοιμάζεσαι" /
+    ετοιμάζεστε as the perfective: the two columns are swapped, so the card was refused."""
+    def imperatives(verb):
+        conj = data[verb]['conjugation']
+        return [conj[f'imperative_{a}_mood_{p}'] for p in ('2sg', '2pl') for a in ('imperfect', 'perfect')]
+
+    assert imperatives('ετοιμάζομαι') == ['—', 'ετοιμάσου', 'ετοιμάζεστε', 'ετοιμαστείτε']
+    assert imperatives('φαντάζομαι') == ['—', 'φαντάσου', 'φαντάζεστε', 'φανταστείτε']
+    assert imperatives('κάθομαι') == ['—', 'κάτσε', 'κάθεστε', 'καθίστε']
+    assert imperatives('κουράζομαι') == ['—', 'κουράσου', 'κουράζεστε', 'κουραστείτε']  # was κουράσσου
+    assert cells(data, 'ντύνομαι', 'past_aorist')[0] == 'ντύθηκα'  # was ντήθηκα
+    assert cells(data, 'κινούμαι', 'past_imperfect')[0] == 'κινούμουν'  # was κινόμουν
+
+
+def test_common_reflexive_verbs_get_a_card():
+    for verb in ('σηκώνομαι', 'ντύνομαι', 'κάθομαι', 'φαντάζομαι'):
+        result = CliRunner().invoke(cli, ['verb-flashcard', '--verb', verb, '--stdout'])
+        assert result.exit_code == 0, result.output
+        assert '<table' in result.output
