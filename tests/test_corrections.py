@@ -70,3 +70,43 @@ def test_active_imperfects_have_active_endings(data):
            if verb.endswith(('ω', 'ώ')) and not conjugation_failures(entry['conjugation'])
            for form in cells(data, verb, 'past_imperfect') if accents(form) > 1]
     assert bad == []
+
+
+def test_future_and_aorist_belong_to_the_verb(data):
+    """Cells that held another verb's, voice's or tense's form."""
+    # The simple future shares the aorist's stem: διέταξα, θα διατάξω (was διατάσω).
+    for verb, future, aorist in (
+        ('διατάζω', 'θα διατάξω', 'διέταξα'),
+        ('στάζω', 'θα στάξω', 'έσταξα'),
+        ('σωπαίνω', 'θα σωπάσω', 'σώπασα'),  # was σωπύνω
+        ('δεσμεύω', 'θα δεσμεύσω', 'δέσμευσα'),  # was δεσμέψω
+        ('ξαίνω', 'θα ξάνω', 'έξανα'),  # was ξύνω, another verb
+        ('εμπλέκω', 'θα εμπλέξω', 'ενέπλεξα'),  # was the passive εμπλακώ
+        ('παράγω', 'θα παραγάγω', 'παρήγαγα'),  # were παραχθώ (passive) and παρήχθα
+        ('παραγγέλνω', 'θα παραγγείλω', 'παράγγειλα'),  # was the imperfect παράγγελνα
+        ('σκάζω', 'θα σκάσω', 'έσκασα'),  # was the imperfect έσκαζα
+        ('διακηρύσσω', 'θα διακηρύξω', 'διακήρυξα'),  # was διακήρυψα
+        ('ξεπαλουκώνω', 'θα ξεπαλουκώσω', 'ξεπαλούκωσα'),  # was ξεκαλουπώνω's table
+    ):
+        assert (cells(data, verb, 'future_simple')[0], cells(data, verb, 'past_aorist')[0]) == (future, aorist)
+
+
+def test_stress_is_on_the_right_syllable(data):
+    assert cells(data, 'χρειάζομαι', 'past_imperfect')[5] == 'χρειάζονταν'  # was χρείαζονταν
+    assert cells(data, 'δοκιμάζω', 'past_imperfect') == [
+        'δοκίμαζα', 'δοκίμαζες', 'δοκίμαζε', 'δοκιμάζαμε', 'δοκιμάζατε', 'δοκίμαζαν']  # was δόκιμαζα
+    assert cells(data, 'καθυστερώ', 'past_aorist') == [  # was καθυστερησα, κάθυστερησαμε
+        'καθυστέρησα', 'καθυστέρησες', 'καθυστέρησε', 'καθυστερήσαμε', 'καθυστερήσατε', 'καθυστέρησαν']
+    assert cells(data, 'γκρινιάζω', 'past_aorist')[3:5] == ['γκρινιάξαμε', 'γκρινιάξατε']  # was γκρινίαξαμε
+
+
+def test_imperatives_of_common_verbs(data):
+    """The εσύ imperative has no ε- augment (φτάσε, not the past έφτασε), and one of three
+    or more syllables is stressed on the third from the end (ύπαρξε)."""
+    def imperative(verb, aspect):
+        return data[verb]['conjugation'][f'imperative_{aspect}_mood_2sg']
+
+    assert [imperative('φτάνω', a) for a in ('imperfect', 'perfect')] == ['φτάνε', 'φτάσε']
+    assert [imperative('νιώθω', a) for a in ('imperfect', 'perfect')] == ['νιώθε', 'νιώσε']
+    assert imperative('υπάρχω', 'perfect') == 'ύπαρξε'
+    assert imperative('προλαβαίνω', 'perfect') == 'πρόλαβε'  # was πόλαβε
