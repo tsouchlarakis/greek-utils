@@ -260,9 +260,14 @@ def verb_flashcard(verb: str, conjugations_json: str, num_examples: int, stdout:
             print('Flashcard copied to clipboard!')
         logger.debug('Flashcard assembled')
     else:
-        translations = scrape_glosbe_translation(verb)
+        try:
+            translations = scrape_glosbe_translation(verb)
+        except requests.RequestException as exc:
+            raise click.ClickException(
+                f"'{verb}' is not in the conjugations JSON, and Glosbe could not be reached") from exc
         if translations:
-            print(f"'{verb}' not found in conjugations JSON -- used Glosbe translations instead.")
+            # stderr: with --stdout, stdout is the card and nothing else
+            click.echo(f"'{verb}' not found in conjugations JSON -- used Glosbe translations instead.", err=True)
             glosbe_flashcard_str = f'{verb}<br><br>' + ', '.join(translations[:5])
             if stdout:
                 print(glosbe_flashcard_str)
